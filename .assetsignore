@@ -1,0 +1,15 @@
+# Cloudflare Workers Static Assets — sunucuya YÜKLENMEYECEK dosyalar
+# (Build sırasında npm install için package.json yine okunur; yalnızca servis edilmez.)
+
+node_modules
+.git
+.gitignore
+.orchestrator
+src
+package.json
+package-lock.json
+tailwind.config.js
+netlify.toml
+wrangler.jsonc
+.assetsignore
+README.md
