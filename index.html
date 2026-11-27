@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
     <!-- Yerel derlenmiş Tailwind CSS -->
-    <link rel="stylesheet" href="assets/styles.css?v=20261127b">
+    <link rel="stylesheet" href="assets/styles.css?v=20261127c">
 
     <link rel="canonical" href="https://asnforkliftservis.com.tr/">
 
@@ -619,9 +619,8 @@
                             </div>
                         </div>
 
-                        <!-- Tek Birleşik Netlify Formu -->
-                        <form id="quick-dispatch-form" name="asn-teklif-servis-formu" method="POST" action="/#teklif-formu" data-netlify="true" netlify-honeypot="bot-field" class="p-6 space-y-4">
-                            <input type="hidden" name="form-name" value="asn-teklif-servis-formu" />
+                        <!-- Tek Birleşik Teklif & Servis Formu (barındırıcıdan bağımsız) -->
+                        <form id="quick-dispatch-form" name="asn-teklif-servis-formu" method="POST" action="/#teklif-formu" class="p-6 space-y-4">
                             <input type="hidden" id="dispatch-ref-input" name="referans_no" value="ASN-2026" />
                             <input type="hidden" id="dispatch-mode-input" name="talep_modu" value="Fiyat Teklifi & Bakım Paketi" />
                             <p class="hidden" aria-hidden="true"><label>Boş bırakın <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -2515,6 +2514,17 @@
             });
         }
 
+        // -------------------------------------------------------------------
+        // FORM GÖNDERİM KANALLARI — barındırıcıdan bağımsız (Cloudflare Pages uyumlu)
+        //   1) Web3Forms  : panel + e-posta bildirimi (ücretsiz: 250 gönderim/ay)
+        //   2) FormSubmit : bağımsız yedek e-posta kanalı (aokty0@gmail.com)
+        //   3) WhatsApp   : kullanıcıya her zaman açık son çare
+        // -------------------------------------------------------------------
+
+        // Web3Forms erişim anahtarını buraya yazın (https://web3forms.com → ücretsiz).
+        // Boş bırakılırsa bu kanal sessizce atlanır ve FormSubmit devreye girer.
+        var ASN_WEB3FORMS_KEY = '';
+
         async function submitFormToCloudAndEmail(formElement, emailPayload) {
             const formData = new FormData(formElement);
             const formName = formElement ? formElement.getAttribute('name') : '';
@@ -2529,9 +2539,7 @@
                 });
             }
 
-            // Kanal 2: FormSubmit AJAX e-posta bildirimi (aokty0@gmail.com)
-            // ARKA PLANDA başlatılır (await edilmez) ve en fazla 4000 ms yaşar.
-            // formsubmit.co sunucusu yavaş/asılı olsa bile arayüzü 1 ms bile bekletmez.
+            // --- Kanal 1: FormSubmit AJAX (arka planda, en fazla 4000 ms) ---
             const submitPayload = Object.assign({}, emailPayload, {
                 _captcha: 'false',
                 _template: 'table',
@@ -2550,29 +2558,39 @@
                 .then(data => Boolean(data && (data.success === true || data.success === 'true')))
                 .catch(() => false);
 
-            // Kanal 1: Netlify Forms (statik form yakalama — en fazla 2500 ms await edilir)
-            let netlifyOk = false;
-            try {
-                const encodedBody = new URLSearchParams(formData).toString();
-                const netlifyRes = await fetchWithTimeout('/', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: encodedBody
-                }, 2500);
-                netlifyOk = Boolean(
-                    netlifyRes &&
-                    (netlifyRes.ok || netlifyRes.status === 200 || netlifyRes.status === 201 || netlifyRes.status === 302 || netlifyRes.status === 303)
-                );
-            } catch (err) {
-                netlifyOk = false;
+            // --- Kanal 2: Web3Forms (ana kanal — panel + e-posta) ---
+            let web3Ok = false;
+            if (ASN_WEB3FORMS_KEY) {
+                try {
+                    const w3Payload = Object.assign({}, emailPayload, {
+                        access_key: ASN_WEB3FORMS_KEY,
+                        subject: (emailPayload && emailPayload._subject) || 'ASN Özel Forklift Servis — Yeni Talep',
+                        from_name: 'ASN Özel Forklift Servis Web Sitesi',
+                        botcheck: ''
+                    });
+                    const w3Res = await fetchWithTimeout('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(w3Payload)
+                    }, 3500);
+                    if (w3Res && w3Res.ok) {
+                        const w3Data = await w3Res.json().catch(() => null);
+                        web3Ok = Boolean(w3Data && w3Data.success === true);
+                    }
+                } catch (err) {
+                    web3Ok = false;
+                }
             }
 
-            // Netlify başarılıysa (canlı ortamda ~200 ms içinde true döner) anında bitir.
-            if (netlifyOk) {
+            // Web3Forms başarılıysa anında bitir (FormSubmit arka planda devam eder).
+            if (web3Ok) {
                 return true;
             }
 
-            // Netlify yoksa (ör. yerel dosyada test) arka plandaki e-posta için en fazla 1800 ms daha bekle.
+            // Web3Forms yoksa/başarısızsa FormSubmit için en fazla 1800 ms daha bekle.
             const formsubmitOk = await Promise.race([
                 formsubmitPromise,
                 new Promise(resolve => setTimeout(() => resolve(false), 1800))

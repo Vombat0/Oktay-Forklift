@@ -18,7 +18,9 @@
 | `favicon.ico` | 32×32 px masaüstü tarayıcı ikonu |
 | `og-gorsel.png` | 1200×630 px Open Graph / sosyal paylaşım görseli |
 | `robots.txt`, `sitemap.xml` | Arama motoru tarama ve indeksleme dosyaları (`asnforkliftservis.com.tr`) |
-| `netlify.toml` | Netlify güvenlik başlıkları ve statik varlık önbellek kuralları |
+| `netlify.toml` | Netlify güvenlik başlıkları ve önbellek kuralları (yedek barındırma) |
+| `_headers` | Cloudflare Pages güvenlik ve önbellek başlıkları (aktif barındırma) |
+| `_redirects` | Cloudflare Pages yol gizleme kuralları (`/src/*`, `package.json` vb.) |
 
 ## Tasarım Sistemi & Renk Paleti
 
@@ -52,7 +54,7 @@ npm run watch:css  # Geliştirme sırasında değişiklikleri otomatik derler
 - **Marka & Tasarım Geçişi:** `ASN Özel Forklift Servis` kimliği, yeni endüstriyel kehribar-turuncu/lacivert palet, vektörel dişli+forklift logosu, `og-gorsel.png`, `assets/apple-touch-icon.png` ve `favicon.ico`.
 - **CSS Özgünlük Düzeltmesi (B7):** `.theme-surface`, `.theme-card`, `.theme-text` ve `.theme-border` sınıflarındaki `!important` zorlamaları kaldırılarak `@layer components` içine taşındı; böylece `peer-checked:*` ve form doğrulama çerçeveleri (`border-emerald-500`, `border-red-500`) sorunsuz çalışır. Radyo kartları `label:has(input[type="radio"]:checked)` ile vurgulanır.
 - **Erişilebilirlik & Navigasyon (B8, C2.8):** `section[id] { scroll-margin-top: 6rem; }`, klavye odağında sol üstte beliren `.skip-link` ("İçeriğe geç") bağlantısı ve `@media (prefers-reduced-motion: reduce)` desteği eklendi.
-- **SEO & Hosting Güvenliği:** `asnforkliftservis.com.tr` alan adına göre `robots.txt` ve `sitemap.xml` güncellendi; `netlify.toml` ile `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` başlıkları ve önbellek kuralları tanımlandı; özel `404.html` eklendi.
+- **SEO & Hosting Güvenliği:** `asnforkliftservis.com.tr` alan adına göre `robots.txt` ve `sitemap.xml` güncellendi; `netlify.toml` ve `_headers` ile `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` başlıkları ve önbellek kuralları tanımlandı; özel `404.html` eklendi.
 
 ## Yayın Öncesi Kontrol Listesi
 
@@ -62,3 +64,27 @@ npm run watch:css  # Geliştirme sırasında değişiklikleri otomatik derler
 | Google Search Console | `index.html` | Meta doğrulama etiketi gerçek doğrulama koduyla güncellenmelidir |
 | Gerçek Saha Fotoğrafları | Hizmet/vaka kartları | Gerçek atölye ve saha fotoğrafları eklendiğinde `<img loading="lazy" width height>` ile kullanılmalıdır |
 | CSS Derleme | `assets/styles.css` | Yayına almadan önce `npm run build:css` çalıştırılarak güncel çıktı üretilmelidir |
+
+
+## Barındırma (Hosting)
+
+Site **statik**tir: derleme adımı gerekmez, `assets/styles.css` zaten derlenmiş ve repoda commit'lidir.
+
+**Aktif barındırma: Cloudflare Pages**
+
+| Ayar | Değer |
+| --- | --- |
+| Framework preset | None |
+| Build command | *(boş bırakın)* |
+| Build output directory | `/` |
+| Root directory | `/` |
+
+> CSS'te değişiklik yaptıysanız yayına almadan önce yerelde `npm install && npm run build:css` çalıştırıp `assets/styles.css` dosyasını commit'lemeniz gerekir. Cloudflare build yapmadığı için bu adım otomatiktir sanılmamalıdır.
+
+**Form gönderimi** barındırıcıdan bağımsızdır; üç kanal birlikte çalışır:
+
+1. **Web3Forms** — ana kanal, panel + e-posta bildirimi. `index.html` içindeki `ASN_WEB3FORMS_KEY` sabitine ücretsiz erişim anahtarı yazılır (boşsa atlanır).
+2. **FormSubmit** — `aokty0@gmail.com` adresine bağımsız yedek e-posta.
+3. **WhatsApp** — kullanıcıya her zaman açık son çare butonu.
+
+`netlify.toml` yedek olarak korunmaktadır; Netlify'a dönülürse ek yapılandırma gerekmez.
