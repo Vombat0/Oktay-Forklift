@@ -1,0 +1,21 @@
+# ASN Özel Forklift Servis — Güvenlik ve önbellek başlıkları
+# Cloudflare Pages bu dosyayı otomatik okur. Netlify için netlify.toml geçerlidir.
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# CSS/JS dosya adları hash içermediği için uzun önbellek kullanılmaz.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/og-gorsel.png
+  Cache-Control: public, max-age=0, must-revalidate
+
+/favicon.ico
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,11 @@
+# ASN Özel Forklift Servis — yönlendirme kuralları (Cloudflare Pages biçimi)
+# Cloudflare Pages `_redirects` 404 durum kodunu desteklemez; bu yüzden
+# kaynak/yapılandırma dosyaları ana sayfaya 301 ile yönlendirilerek gizlenir.
+
+/src/*                /                 301
+/package.json         /                 301
+/package-lock.json    /                 301
+/tailwind.config.js   /                 301
+/netlify.toml         /                 301
+/_headers             /                 301
+/_redirects           /                 301
