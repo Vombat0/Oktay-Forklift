@@ -339,3 +339,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 ::-webkit-scrollbar-track { background: var(--bg-body); }
 ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #D97706; }
+
+/* ---------------------------------------------------------------------
+   TEMA İKONLARI — CSS ile yönetilir (JS yüklenmeden doğru görünür).
+   app.js yalnızca aria-label / aria-pressed niteliklerini günceller;
+   görünürlük burada tanımlı olduğu için ilk boyamada parlama olmaz.
+   --------------------------------------------------------------------- */
+html:not(.dark) .theme-icon-sun-el { display: none !important; }
+html:not(.dark) .theme-icon-moon-el { display: inline-flex !important; }
+html.dark .theme-icon-moon-el { display: none !important; }
+html.dark .theme-icon-sun-el { display: inline-flex !important; }
+
+/* Metin düğmelerinde inline-flex yerine blok görünüm gerekiyorsa */
+html.dark .theme-icon-sun-el.block { display: block !important; }
