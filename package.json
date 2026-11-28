@@ -1,11 +1,13 @@
 {
-  "name": "toyo-forklift-servis",
+  "name": "asn-forklift-servis",
   "version": "1.0.0",
   "private": true,
-  "description": "TOYO FORKLIFT SERVİS statik sitesi — Tailwind CSS yerel derleme hattı",
+  "description": "ASN Özel Forklift Servis — statik kurumsal site (Tailwind derleme + kalite kapısı)",
   "scripts": {
     "build:css": "tailwindcss -i src/input.css -o assets/styles.css --minify",
-    "watch:css": "tailwindcss -i src/input.css -o assets/styles.css --watch"
+    "watch:css": "tailwindcss -i src/input.css -o assets/styles.css --watch",
+    "check": "node scripts/check.mjs",
+    "precommit": "node scripts/check.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.19"
