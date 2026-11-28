@@ -88,7 +88,7 @@ Site **statik**tir: derleme adımı gerekmez, `assets/styles.css` zaten derlenmi
 **Form gönderimi** barındırıcıdan bağımsızdır; üç kanal birlikte çalışır:
 
 1. **Web3Forms** — ana kanal, panel + e-posta bildirimi. `index.html` içindeki `ASN_WEB3FORMS_KEY` sabitine ücretsiz erişim anahtarı yazılır (boşsa atlanır).
-2. **FormSubmit** — `aokty0@gmail.com` adresine bağımsız yedek e-posta.
+2. **FormSubmit** — `aokty0@gmail.com` adresine bağımsız yedek e-posta (FormSubmit aktivasyonu bu adrese bağlıdır; kurumsal adresten bağımsız çalışır).
 3. **WhatsApp** — kullanıcıya her zaman açık son çare butonu.
 
 `netlify.toml` yedek olarak korunmaktadır; Netlify'a dönülürse ek yapılandırma gerekmez.
