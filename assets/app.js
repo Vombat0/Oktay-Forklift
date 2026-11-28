@@ -447,6 +447,14 @@
                     }
 
                     if (emailDelivered) {
+                        if (typeof window.ASN_TRACK_FORM === 'function') {
+                            window.ASN_TRACK_FORM({
+                                mode: activeFormMode,
+                                category: category,
+                                machine_type: machineType,
+                                fleet_size: fleetCount
+                            });
+                        }
                         if (dispatchResultBox) {
                             dispatchResultBox.classList.remove('hidden');
                             dispatchResultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -761,12 +769,13 @@
         });
 
         /* -------------------------------------------------------------------
-           7. ÇEREZ BİLDİRİM ÇUBUĞU (GA4 aktif olduğunda görünür)
+           7. ÇEREZ BİLDİRİM ÇUBUĞU (analitik etkin olduğunda görünür)
         -------------------------------------------------------------------- */
         (function() {
             const cookieBar = document.getElementById('cookie-notice-bar');
             if (!cookieBar) return;
-            if (window.ASN_GA4_PLACEHOLDER) return;
+            // Analitik yapılandırılmadıysa çubuk hiç gösterilmez
+            if (!window.ASN_TAG_ENABLED) return;
 
             let cookieConsent = null;
             try { cookieConsent = localStorage.getItem('asn_cookie_ok'); } catch (e) {}
@@ -784,9 +793,61 @@
 
             if (cookieAcceptBtn) cookieAcceptBtn.addEventListener('click', function() {
                 rememberCookieConsent('1');
-                if (typeof window.ASN_LOAD_GA4 === 'function') window.ASN_LOAD_GA4();
+                if (typeof window.ASN_LOAD_TAGS === 'function') window.ASN_LOAD_TAGS();
             });
             if (cookieDeclineBtn) cookieDeclineBtn.addEventListener('click', function() {
                 rememberCookieConsent('0');
             });
+        })();
+
+        /* -------------------------------------------------------------------
+           8. GA4 DÖNÜŞÜM OLAYLARI
+           Hangi kanalın iş getirdiğini ölçmek için: tel_click, wa_click,
+           form_submit. Onay verilmediyse gtag tanımlı olabilir ama consent
+           "denied" olduğu için Google veri toplamaz; yine de gönderim yapmayız.
+        -------------------------------------------------------------------- */
+        (function() {
+            function analyticsAllowed() {
+                try { return localStorage.getItem('asn_cookie_ok') === '1'; } catch (e) { return false; }
+            }
+            function track(eventName, params) {
+                if (!analyticsAllowed()) return;
+                if (typeof window.gtag !== 'function') return;
+                try { window.gtag('event', eventName, params || {}); } catch (e) {}
+            }
+
+            // Telefon tıklamaları
+            document.querySelectorAll('a[href^="tel:"]').forEach(function(a) {
+                a.addEventListener('click', function() {
+                    track('tel_click', {
+                        phone: a.getAttribute('href').replace('tel:', ''),
+                        location: a.closest('footer') ? 'footer' : (a.closest('header') ? 'header' : 'body')
+                    });
+                });
+            });
+
+            // WhatsApp tıklamaları
+            document.querySelectorAll('a[href*="wa.me"]').forEach(function(a) {
+                a.addEventListener('click', function() {
+                    var ctx = 'body';
+                    if (a.closest('footer')) ctx = 'footer';
+                    else if (a.closest('header')) ctx = 'header';
+                    else if (a.closest('form')) ctx = 'form';
+                    track('wa_click', { location: ctx });
+                });
+            });
+
+            // E-posta tıklamaları
+            document.querySelectorAll('a[href^="mailto:"]').forEach(function(a) {
+                a.addEventListener('click', function() {
+                    track('email_click', {
+                        location: a.closest('footer') ? 'footer' : (a.closest('header') ? 'header' : 'body')
+                    });
+                });
+            });
+
+            // Form gönderimi başarılı olduğunda olay (form submit dinleyicisinden)
+            window.ASN_TRACK_FORM = function(params) {
+                track('generate_lead', params || {});
+            };
         })();

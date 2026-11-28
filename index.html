@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
     <!-- Yerel derlenmiş Tailwind CSS -->
-    <link rel="stylesheet" href="assets/styles.css?v=20261128e">
+    <link rel="stylesheet" href="assets/styles.css?v=20261128f">
 
     <link rel="canonical" href="https://asnforkliftservis.com.tr/">
 
@@ -337,37 +337,69 @@
         })();
     </script>
 
-    <!-- GA4 Analitik Modülü (yalnızca gerçek Measurement ID girilip ziyaretçi onay verdiğinde etkinleşir) -->
+    <!-- =====================================================================
+         GOOGLE ANALYTICS 4 (G-PJVKMGNHQ4)
+         KVKK uyumu: gtag.js yalnızca çerez onayı verildikten sonra yüklenir.
+         Onay verilmeden hiçbir Google sunucusuna istek gitmez; Consent Mode v2
+         varsayılanı "denied" olarak bildirilir.
+         Not: GTM konteyneri (GTM-5HR64CGT) de mevcut; ileride GTM tercih
+         edilirse ASN_GTM_ID sabiti kullanılabilir. Aynı anda ikisini yüklemek
+         çift sayım üretir, bu yüzden yalnızca biri etkin tutulur.
+    ====================================================================== -->
     <script>
         (function() {
-            var GA4_ID = 'G-XXXXXXXXXX';
-            var isPlaceholder = !GA4_ID || GA4_ID === 'G-XXXXXXXXXX';
-            window.ASN_GA4_PLACEHOLDER = isPlaceholder;
-            if (isPlaceholder) return;
+            var GA4_ID = 'G-PJVKMGNHQ4';
+            var GTM_ID = 'GTM-5HR64CGT'; // ileride GTM'e geçilirse kullanılacak
+            window.ASN_TAG_ENABLED = true;
+            window.ASN_GTM_ID = GTM_ID;
 
-            function loadGA4() {
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            window.gtag = window.gtag || gtag;
+
+            // Consent Mode v2 varsayılanı: her şey reddedilmiş (ağ isteği yok).
+            window.gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                functionality_storage: 'granted',
+                security_storage: 'granted'
+            });
+
+            function loadAnalytics() {
                 if (window.__ASN_GA4_LOADED) return;
                 window.__ASN_GA4_LOADED = true;
 
+                // Onay verildi: consent güncelle
+                window.gtag('consent', 'update', {
+                    ad_storage: 'granted',
+                    ad_user_data: 'granted',
+                    ad_personalization: 'granted',
+                    analytics_storage: 'granted'
+                });
+
                 var s = document.createElement('script');
                 s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
                 document.head.appendChild(s);
 
-                window.dataLayer = window.dataLayer || [];
-                function gtag() { window.dataLayer.push(arguments); }
-                window.gtag = window.gtag || gtag;
                 window.gtag('js', new Date());
-                window.gtag('config', GA4_ID);
+                window.gtag('config', GA4_ID, {
+                    anonymize_ip: true,
+                    send_page_view: true
+                });
             }
+
+            window.ASN_LOAD_TAGS = loadAnalytics;
+            // Geriye dönük uyumluluk (app.js eski adı da çağırabilir)
+            window.ASN_LOAD_GA4 = loadAnalytics;
 
             var consent = null;
             try { consent = localStorage.getItem('asn_cookie_ok'); } catch (e) {}
 
             if (consent === '1') {
-                loadGA4();
-            } else {
-                window.ASN_LOAD_GA4 = loadGA4;
+                loadAnalytics();
             }
         })();
     </script>
@@ -2239,6 +2271,6 @@
     <!-- =====================================================================
          JAVASCRIPT: TEMA SİSTEMİ, MENÜ, RADYO SENKRONİZASYONU, FORMLAR & BAKIM CETVELİ
     ====================================================================== -->
-    <script src="assets/app.js?v=20261128a" defer></script>
+    <script src="assets/app.js?v=20261128b" defer></script>
 </body>
 </html>
