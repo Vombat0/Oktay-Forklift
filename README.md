@@ -20,7 +20,7 @@
 | `robots.txt`, `sitemap.xml` | Arama motoru tarama ve indeksleme dosyaları (`asnforkliftservis.com.tr`) |
 | `netlify.toml` | Netlify güvenlik başlıkları ve önbellek kuralları (yedek barındırma) |
 | `_headers` | Cloudflare Pages güvenlik ve önbellek başlıkları (aktif barındırma) |
-| `_redirects` | Cloudflare Pages yol gizleme kuralları (`/src/*`, `package.json` vb.) |
+| `.assetsignore` | Cloudflare Workers'a yüklenmeyecek dosyalar (`src/`, `package*.json`, `node_modules`, `.orchestrator` vb.) |
 
 ## Tasarım Sistemi & Renk Paleti
 
@@ -70,7 +70,11 @@ npm run watch:css  # Geliştirme sırasında değişiklikleri otomatik derler
 
 Site **statik**tir: derleme adımı gerekmez, `assets/styles.css` zaten derlenmiş ve repoda commit'lidir.
 
-**Aktif barındırma: Cloudflare Pages**
+**Aktif barındırma: Cloudflare Workers (Static Assets)**
+
+> **URL yapısı:** Kanonik adresler temiz URL biçimindedir (`/hakkinda`, `/garanti`, `/kvkk`).
+> Cloudflare `.html` uzantısını otomatik olarak temiz adrese yönlendirir.
+> Yeni bir sayfa eklerken iç linkleri ve `canonical` değerini **`.html` olmadan** yazın.
 
 | Ayar | Değer |
 | --- | --- |
