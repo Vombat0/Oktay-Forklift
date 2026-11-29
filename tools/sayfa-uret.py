@@ -578,7 +578,11 @@ BOLGELER = [
                  'Hayır. İzmir merkezliyiz ancak Manisa, Aydın, Denizli, Muğla ve Ege Bölgesi\'nin tamamı ile '
                  '81 ile mobil servis verebiliyoruz.'),
                 ('İzmir dışına gelirken ek ücret alıyor musunuz?',
-                 'Mesafeye göre yol/ulaşım kalemi eklenir ve bu tutar teklifte önceden yazılır. Sürpriz kalem çıkarmıyoruz.')
+                 'Mesafeye göre yol/ulaşım kalemi eklenir ve bu tutar teklifte önceden yazılır. Sürpriz kalem çıkarmıyoruz.'),
+                ('İzmir içinde planlı bakım için ne kadar önceden haber vermeliyiz?',
+                 'OSB, liman ve havalimanı üçgenindeki sahaları güzergâh bazında grupluyoruz. Işıkkent’ten varış '
+                 'konuma göre yaklaşık 30–90 dakika sürebilir. Sevkiyatın sakinleştiği mesai sonrası veya hafta '
+                 'sonu penceresi için birkaç gün önceden haber vermeniz, üretimi durdurmadan bakımı kolaylaştırır.')
             ]))
         ],
     ),
@@ -623,7 +627,11 @@ BOLGELER = [
                  'Evet, bölgede düzenli olarak sahadayız. Randevulu bakım ve acil çağrı için ulaşabilirsiniz.'),
                 ('Merkez ofisinize gelebilir miyim?',
                  'Sabit müşteri kabul ofisimiz yok; hizmetimizi tamamen yerinde mobil saha servisi olarak veriyoruz. '
-                 'Bu sayede sizi bekletmeden makinenin başında oluyoruz.')
+                 'Bu sayede sizi bekletmeden makinenin başında oluyoruz.'),
+                ('Işıkkent’te mesai dışı bakım planlanabilir mi?',
+                 'Evet. Yedek parça ve ticaret işletmelerinin yoğun olduğu dar sokaklarda servis aracının giriş '
+                 'saatini önceden belirliyoruz. Işıkkent içi ulaşım yaklaşık 20–45 dakika olabilir; site trafiği '
+                 've yük boşaltma sırası bu süreyi değiştirir. Bakım için sevkiyat öncesi veya mesai sonrası uygun.')
             ]))
         ],
     ),
@@ -668,7 +676,11 @@ BOLGELER = [
                  'Bu pakette öncelikli servis ve parça indirimi var.'),
                 ('Hat duruşunu önlemek için ne öneriyorsunuz?',
                  'Kritik yedek parçaları (filtre, fren balatası, kontaktör, hortum) tesiste stok tutmak '
-                 've periyodik bakımı aksatmamak. Arıza sonrası onarım her zaman daha pahalıdır.')
+                 've periyodik bakımı aksatmamak. Arıza sonrası onarım her zaman daha pahalıdır.'),
+                ('Kemalpaşa OSB’de bakım hangi vardiya aralığında yapılmalı?',
+                 'İki veya üç vardiya çalışan üretim ve lojistik depolarında paletli sevkiyatın azaldığı vardiya '
+                 'değişimini öneriyoruz. Işıkkent’ten bölgeye ulaşım yaklaşık 45–75 dakika sürebilir. Yoğun '
+                 'kaldırma döngüsü olan makineleri hafta sonu penceresine alıp mast ve fren testini üretimden ayırıyoruz.')
             ]))
         ],
     ),
@@ -712,7 +724,11 @@ BOLGELER = [
                  'Evet, ancak akü ve hidrolik davranışı düşük sıcaklıkta farklıdır. Bakım planlamasında '
                  'bu faktörü dikkate alıyoruz.'),
                 ('Çiğli\'ye ne kadar sürede geliyorsunuz?',
-                 'Işıkkent merkezliyiz; Çiğli\'ye mesafe kısa. Acil çağrılarda genellikle aynı gün içinde ulaşıyoruz.')
+                 'Işıkkent merkezliyiz; Çiğli\'ye mesafe kısa. Acil çağrılarda genellikle aynı gün içinde ulaşıyoruz.'),
+                ('Gıda tesisinde bakım nasıl zamanlanır?',
+                 'Üretim ve yıkama programı ile sevkiyat arasındaki pencereyi tesis kalite ekibiyle belirliyoruz. '
+                 'Işıkkent’ten Çiğli AOSB’ye ulaşım yaklaşık 30–60 dakika sürebilir. Dar koridor istifleme '
+                 'ekipmanının mast ve fren testini ürün trafiğinden ayrı yapmak için mesai sonrası randevu öneriyoruz.')
             ]))
         ],
     ),
@@ -757,7 +773,11 @@ BOLGELER = [
                  'servis, parça indirimi ve filo sicil dosyası.'),
                 ('Acil arızada ne kadar sürede gelirsiniz?',
                  'Manisa OSB\'ye mesafeye göre aynı gün içinde ulaşıyoruz. Acil çağrılarda telefon görüşmesinde '
-                 'kesin süre bildirilir.')
+                 'kesin süre bildirilir.'),
+                ('JIT sevkiyatı olan tesiste bakım nasıl planlanır?',
+                 'Beyaz eşya ve elektronik OEM tedarik zincirinde JIT sevkiyat saatleri ile vardiya değişimini '
+                 'birlikte ele alıyoruz. Işıkkent’ten Manisa OSB’ye ulaşım yaklaşık 50–80 dakika sürebilir. '
+                 'Uzun mesafe seyir yapan forkliftlerde lastik, fren ve soğutma kontrolünü sevkiyat öncesine almayı öneriyoruz.')
             ]))
         ],
     ),
@@ -803,7 +823,11 @@ BOLGELER = [
                  'Evet. 5–16 ton aralığındaki ağır hizmet forkliftlerde motor, şanzıman ve hidrolik revizyonu yapıyoruz.'),
                 ('Tuzlu ortam için özel bir uygulamanız var mı?',
                  'Korozyon kontrolünü bakım kapsamına ayrı kalem olarak ekliyoruz: bağlantı oksidi, yüzey '
-                 'korozyonu ve topraklama ölçümü. Bu, deniz ortamında arıza sıklığını belirgin azaltır.')
+                 'korozyonu ve topraklama ölçümü. Bu, deniz ortamında arıza sıklığını belirgin azaltır.'),
+                ('Liman sahasında bakım ne zaman planlanmalı?',
+                 'Gemi, konteyner elleçleme ve geri dönüşüm sahasındaki yük trafiğinin izin verdiği pencereyi '
+                 'saha yetkilisiyle seçiyoruz. Işıkkent’ten Aliağa’ya ulaşım yaklaşık 60–90 dakika sürebilir. '
+                 'Ağır hizmet dizel ve LPG’li makinelerde hafta sonu bakımı, uzun test sürüşü için daha uygundur.')
             ]))
         ],
     ),
@@ -1362,6 +1386,102 @@ TAMAMLAYICI = {
                'anlamına gelir; aşınmayacağı veya kapasite sınırının üzerinde güvenli taşıyacağı anlamına gelmez. '
                'Jant, aks veya mast tarafında tespit edilen ek uygunsuzluk giderilmeden yalnızca yeni parça '
                'takılmasını yeterli görmüyoruz.')),
+    ],
+    'izmir-forklift-servisi': [
+        kart('Şehir genelinde randevu ve müdahale planı',
+             p('İzmir içindeki çağrıları konum, arızanın operasyona etkisi ve ekibin o anki saha programına göre '
+               'sıralıyoruz. İlk görüşmede ilçe ve tesis giriş bilgisi alınır; makinenin çalışıp çalışmadığı, '
+               'yük altında kalıp kalmadığı ve güvenlik riski bulunup bulunmadığı sorulur. Böylece acil duruş ile '
+               'planlanabilir bakım aynı kuyruğa eklenmez.') +
+             ul(['60 dakika ifadesi şehir içi acil çağrılar için hedeftir; trafik ve mesafeye bağlı varış garantisi değildir',
+                 'Uzak ilçelerde varış aralığı ve yol kalemi telefon görüşmesi ile teklifte ayrıca netleştirilir',
+                 'Birden fazla makinesi olan işletmelerde planlı işler aynı ziyarette gruplanabilir',
+                 'Gece yapılacak işlerde aydınlatma, tesis erişimi ve yetkili kişinin sahada bulunması gerekir',
+                 'Parça tedariki gereken onarımlarda ikinci ziyaret ihtimali baştan açıklanır']) +
+             p('Her ilçede hazır bekleyen ayrı bir servis ekibimiz veya sabit şubemiz yoktur; ekip Işıkkent '
+               'merkezinden yönlendirilir. Ağır revizyon, resmi muayene ve özel kaldırma operasyonlarını da mobil '
+               'servis kapsamı içinde göstermiyoruz. Yerinde tamamlanamayacak işte kapsam, sonraki adım ve olası '
+               'maliyet yazılı hâle getirilir; belirsiz bir “hallederiz” sözüyle makine sökülmez.')),
+    ],
+    'izmir-isikkent-forklift-servisi': [
+        kart('Işıkkent sahasında hızlı servisin gerçek koşulları',
+             p('Merkeze yakınlık ulaşımı kolaylaştırır ancak her çağrının anında başlayacağı anlamına gelmez. '
+               'Aynı anda devam eden işler, Nakliyeciler Sitesi içindeki araç trafiği ve tesisin vardiya düzeni '
+               'planlamayı etkiler. Çağrıda açık konum ve kapı bilgisi paylaşılması, ekibin yanlış girişte zaman '
+               'kaybetmesini önler.') +
+             ul(['Sabit müşteri kabul ofisi olmadığı için makine veya parça bırakma randevusu telefonla netleştirilir',
+                 'Rampa ve dar koridorda test yapılacaksa çevredeki yayalar ile yükler güvenli biçimde ayrılır',
+                 'Reach truck gibi yüksek raf ekipmanlarında test için raf erişimi ve güvenli çalışma alanı gerekir',
+                 'Atölye düzeni gerektiren iç revizyonlar yerinde servis olarak fiyatlandırılmaz',
+                 'İş kapanışında yapılanlar ve kalan öneriler saha yetkilisine doğrudan aktarılır']) +
+             p('Bölgeye yakın olmamızı kesin dakika veya kesin ilk seferde onarım garantisi olarak sunmuyoruz. '
+               'Diyagnostik altyapısı bulunmayan, üretici şifresi gerektiren veya özel aparat isteyen arızalarda '
+               'da her işlemi yapamıyoruz. Böyle bir sınırla karşılaşırsak hata kodunu silmekle yetinmeyip '
+               'yapılabilen kontrolü, yapılamayan kısmı ve izlenecek güvenli yolu açıkça raporluyoruz.')),
+    ],
+    'kemalpasa-osb-forklift-servisi': [
+        kart('Tesis girişinden iş kapanışına dokümantasyon',
+             p('Kemalpaşa OSB’de servis süresini yalnızca onarım değil, tesisin giriş ve çalışma izni adımları da '
+               'etkiler. Randevuda ziyaretçi evrakı, kişisel koruyucu donanım, sıcak iş izni ve makinenin '
+               'durdurulacağı hat sorumlusu belirlenir. Ekipmanın üretim alanına girip giremeyeceği önceden '
+               'sorulur; izin alınmadan kaynak, taşlama veya basınçlı test yapılmaz.') +
+             ul(['Bakım planı üretici verisi ve makinenin gerçek saat sayacıyla hazırlanır',
+                 'Filo raporu, işletmenin paylaştığı kimlik ve geçmiş kayıtların doğruluğuna bağlıdır',
+                 'Resmi İSG periyodik kontrol raporu yerine teknik bakım ve bulgu raporu verilir',
+                 'Gizlilik gereken alanlarda fotoğraf ve ölçüm kaydı yalnızca tesis izniyle tutulur',
+                 'Atık parça ve yağın tesiste bırakılması veya bertaraf süreci iş öncesinde kararlaştırılır']) +
+             p('Tesisin zorunlu eğitimini veya güvenlik şartını sağlamadan üretim sahasına girmiyoruz. Büyük '
+               'revizyonların tamamını vardiya aralığında bitirmeyi de vaat etmiyoruz; parça ölçümü ve dış işlem '
+               'süresi kapsamı değiştirebilir. Plan dışı bir bulgu çıktığında üretimin yeniden başlaması için '
+               'geçici çözümün güvenli olup olmadığını değerlendiriyor, uygun değilse makineyi çalıştırmıyoruz.')),
+    ],
+    'cigli-aosb-forklift-servisi': [
+        kart('Hijyen ve kimyasal ortamda görev ayrımı',
+             p('Çiğli AOSB’de servis prosedürü tesisin ürettiği ürüne göre değişir. Gıda bölümünde kullanılacak '
+               'yağ, temizlik malzemesi ve ekipman tesisin kalite birimiyle seçilir. Kimyasal alanda ise ortam '
+               'bilgisi ve güvenlik talimatı alınmadan elektrikli ekipman kullanılmaz. Teknik servis iş emri, '
+               'tesisin hijyen veya proses güvenliği onayının yerine geçmez.') +
+             ul(['Gıda sınıfı yağ ihtiyacı ürün güvenlik verisi ve tesis onayıyla doğrulanır',
+                 'Soğuk odada akü testi için sıcaklık ve yoğuşma koşulları kayda eklenir',
+                 'Yıkama sonrası nemli konektör veya pano üzerinde enerjili kontrol yapılmaz',
+                 'Toz veya kimyasal nedeniyle özel koruma gereken sahada genel ekipmanla çalışılmaz',
+                 'Kontaminasyon şüphesi varsa alan temizliği ve ürün kararı tesisin yetkilisine bırakılır']) +
+             p('Ex-proof ekipman, hijyen sertifikasyonu, laboratuvar analizi ve resmi çevre ölçümü sağlamıyoruz; '
+               'bunlar forklift mekanik servisinden ayrı uzmanlık alanlarıdır. Tesiste gerekli üretici belgesine '
+               'veya kimyasal güvenlik bilgisine ulaşılamıyorsa uygun parça ve çalışma yöntemi konusunda varsayımda '
+               'bulunmuyoruz. Onarım sonrası üretime alma kararını tesisin kalite ve güvenlik sorumlusu verir.')),
+    ],
+    'manisa-osb-forklift-servisi': [
+        kart('Manisa güzergâhında filo planlaması ve maliyet',
+             p('Manisa OSB çağrılarında tek makinelik acil iş ile çok makineli planlı bakım aynı şekilde '
+               'fiyatlandırılmaz. Yol, saha erişimi, vardiya aralığı ve parça hazırlığı teklifte ayrı kalemler '
+               'olarak görünür. Planlı filo işlerinde mümkün olan kontroller tek ziyarette gruplanır; ancak '
+               'güvenlik nedeniyle durdurulması gereken makine, programı korumak için çalıştırılmaz.') +
+             ul(['Manisa’da sürekli hazır bekleyen ayrı ekip yerine Işıkkent merkezli planlı yönlendirme yapılır',
+                 'Aynı gün hedefi yoğunluk, yol ve parça durumuna göre telefonla teyit edilir',
+                 'Filo raporunun sağlıklı olması için makine kodları ve saat verileri işletmeyle birlikte eşleştirilir',
+                 'Revizyon süresi söküm, ölçüm ve parça tedariki tamamlanmadan kesinleştirilmez',
+                 'Aylık bakım kapsamı ile ek arıza onarımı teklif ve iş emrinde ayrı gösterilir']) +
+             p('Büyük filoda her makineye aynı anda müdahale edebileceğimizi veya kesintisiz yerinde ekip '
+               'bulundurabileceğimizi söylemiyoruz. Yerinde teknisyen talebi ayrıca planlanır. Ölçüm ve kayıt '
+               'olmadan “arıza riski sıfır” raporu da vermiyoruz; bakım riski azaltır fakat beklenmeyen arızayı '
+               'ortadan kaldırmaz. Kritik üretim için yedek makine ve stok planını işletmeyle birlikte netleştiririz.')),
+    ],
+    'aliaga-osb-forklift-servisi': [
+        kart('Liman ve ağır sanayi sahalarında güvenlik önceliği',
+             p('Aliağa’daki liman ve ağır sanayi sahalarında servis, makinenin teknik durumu kadar çalışma '
+               'izinlerine de bağlıdır. Saha giriş eğitimi, yük trafiği, vincin çalışma bölgesi ve kimyasal '
+               'maruziyet bilgisi randevuda alınır. Kontrolsüz alanda mast kaldırma, yük testi veya sıcak iş '
+               'yapılmaz; gerekli izolasyon tesis yetkilisiyle kurulur.') +
+             ul(['Çatlak şüphesinde penetrant veya ileri tahribatsız muayene için yetkin uzman ve uygun düzen gerekir',
+                 'Forkliftin kapasitesi basınç ayarı veya ataşman değişimiyle yükseltilmez',
+                 'Korozyon görünümü temizlenmeden kalan metal kalınlığı hakkında kesin karar verilmez',
+                 'Liman sahasında bağımsız ekip bulunduğu veya her terminale doğrudan girilebildiği varsayılmaz',
+                 'Ağır parça sökümünde uygun kapasiteli kaldırma ekipmanı ve sertifikalı aparat şartı aranır']) +
+             p('Her tonajdaki liman ekipmanına ve özel istif makinesine aynı teknik desteği veremiyoruz. Model '
+               've sistem bilgisi ön görüşmede doğrulanır; yetkinlik veya aparat yetersizse işi üstlenmiyoruz. '
+               'Korozyonu kapatmak yapısal onarım değildir. Şasi, çatal veya mastta güvenlik sınırını aşan hasar '
+               'varsa görünür bir kaplama yapmak yerine kullanımı durdurup uygun onarım ya da değişim öneriyoruz.')),
     ],
 }
 
